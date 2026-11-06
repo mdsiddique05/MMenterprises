@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Admin Portal — MM Enterprises</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body class="admin-shell">
+
+<!-- ════════ AUTHENTICATION VIEW ════════ -->
+<div id="adminAuthView">
+  <div class="container">
+    <div class="auth-card">
+      <img src="/images/mm_logo.jpeg" alt="MM Enterprises" class="brand-logo" style="margin: 0 auto 16px; width: 56px; height: 56px;">
+      <h2>MM Enterprises Admin</h2>
+      <p>Admin Portal for Products, Reviews &amp; Bookings</p>
+
+      <div id="adminLoginError" style="display:none;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;padding:10px 14px;border-radius:var(--r-sm);font-size:0.84rem;margin-bottom:16px;"></div>
+
+      <form id="adminLoginForm">
+        <div class="form-group" style="text-align:left;">
+          <label for="loginUsername">Username</label>
+          <input type="text" id="loginUsername" class="form-control" placeholder="Admin username" autocomplete="username" required>
+        </div>
+
+        <div class="form-group" style="text-align:left;">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" class="form-control" placeholder="Password" autocomplete="current-password" required>
+        </div>
+
+        <button type="submit" class="btn btn-navy btn-lg" style="width:100%;margin-top:10px;">Sign In to Dashboard →</button>
+
+        <div style="margin-top:16px;">
+          <a href="/" style="font-size:0.84rem;color:var(--navy);font-weight:600;">← Back to Website</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ DASHBOARD VIEW (PROTECTED) ════════ -->
+<div id="adminDashboardView" style="display:none;">
+  <!-- Navbar -->
+  <header class="admin-navbar">
+    <div class="admin-brand">
+      <img src="/images/mm_logo.jpeg" alt="MM Enterprises" class="brand-logo" style="width:36px;height:36px;">
+      <span>MM Enterprises Control Panel</span>
+      <span class="admin-status-pill" id="adminStatusPill">Connecting...</span>
+    </div>
+
+    <div class="admin-user-menu">
+      <span class="admin-user-email" id="adminUserEmail">Admin</span>
+      <a href="/" target="_blank" class="btn btn-outline-white btn-sm" style="padding:6px 12px;font-size:0.8rem;">View Website ↗</a>
+      <button class="btn btn-gold btn-sm" id="adminLogoutBtn" style="padding:6px 14px;font-size:0.8rem;">Sign Out</button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="admin-main">
+    <!-- Stat Cards -->
+    <div class="admin-stats-row">
+      <div class="admin-stat-card">
+        <div class="admin-stat-label">Total Products</div>
+        <div class="admin-stat-val" id="statProductsCount">0</div>
+      </div>
+      <div class="admin-stat-card">
+        <div class="admin-stat-label">Installation Reviews</div>
+        <div class="admin-stat-val" id="statReviewsCount">0</div>
+      </div>
+      <div class="admin-stat-card">
+        <div class="admin-stat-label">Customer Leads / Bookings</div>
+        <div class="admin-stat-val" id="statBookingsCount">0</div>
+      </div>
+      <div class="admin-stat-card">
+        <div class="admin-stat-label">Data Tools</div>
+        <div style="display:flex;gap:8px;margin-top:10px;">
+          <button class="btn btn-outline btn-sm" id="exportBackupBtn" style="font-size:0.75rem;padding:6px 10px;">Export Backup</button>
+          <button class="btn btn-outline btn-sm" id="importBackupBtn" style="font-size:0.75rem;padding:6px 10px;">Import</button>
+          <input type="file" id="importBackupFile" accept=".json" style="display:none;">
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel with Tabs -->
+    <div class="admin-panel">
+      <div class="admin-tabs">
+        <button class="admin-tab active" data-tab="products">📦 Products Management</button>
+        <button class="admin-tab" data-tab="reviews">📸 Reviews &amp; Photos</button>
+        <button class="admin-tab" data-tab="bookings">📋 Customer Inquiries / Leads</button>
+      </div>
+
+      <!-- Tab 1: Products -->
+      <div class="admin-tab-content active" id="tabContent-products">
+        <div class="admin-panel-header">
+          <div>
+            <h3>All Products &amp; Variants</h3>
+            <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:0;">Manage pricing, descriptions, specifications, and stock status.</p>
+          </div>
+          <button class="btn btn-navy btn-sm" id="openAddProductModalBtn">➕ Add New Product</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Image</th>
+                <th>Product &amp; Category</th>
+                <th>Price &amp; Unit</th>
+                <th>Status</th>
+                <th>Rating</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="productsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 2: Reviews -->
+      <div class="admin-tab-content" id="tabContent-reviews">
+        <div class="admin-panel-header">
+          <div>
+            <h3>Customer Reviews &amp; Installation Photos</h3>
+            <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:0;">Approve, upload, or remove review photos shown on the website and gallery.</p>
+          </div>
+          <button class="btn btn-navy btn-sm" id="openAddReviewModalBtn">➕ Add Review Photo</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Photo</th>
+                <th>Customer &amp; Location</th>
+                <th>Product</th>
+                <th>Rating</th>
+                <th>Comment</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="reviewsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 3: Bookings -->
+      <div class="admin-tab-content" id="tabContent-bookings">
+        <div class="admin-panel-header">
+          <div>
+            <h3>Customer Inquiries</h3>
+            <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:0;">Track customer inquiries, call or WhatsApp directly, and update their status.</p>
+          </div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Customer Name</th>
+                <th>Contact</th>
+                <th>Area</th>
+                <th>Service Requested</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="bookingsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Modal: Add / Edit Product -->
+<div class="modal-overlay" id="productModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="productModalTitle">Add New Product</h3>
+      <button class="modal-close-btn" id="closeProductModalBtn">✕</button>
+    </div>
+    <form id="productForm">
+      <div class="modal-body">
+        <input type="hidden" id="editProductId">
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="pName">Product Name *</label>
+            <input type="text" id="pName" class="form-control" placeholder="e.g. 6-Rod SS 304 Ceiling Hanger" required>
+          </div>
+          <div class="form-group">
+            <label for="pCategory">Category *</label>
+            <select id="pCategory" class="form-control" required>
+              <option value="cloth-hangers">Ceiling Cloth Hangers</option>
+              <option value="invisible-grills">Invisible Safety Grills</option>
+              <option value="pigeon-nets">Anti-Pigeon Nets</option>
+              <option value="mosquito-nets">Mosquito Screens</option>
+              <option value="shoe-racks">Metal Shoe Racks</option>
+              <option value="upvc-windows">UPVC Windows</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="pPrice">Price (₹) *</label>
+            <input type="number" id="pPrice" class="form-control" placeholder="e.g. 2499" required>
+          </div>
+          <div class="form-group">
+            <label for="pPriceUnit">Price Unit *</label>
+            <input type="text" id="pPriceUnit" class="form-control" placeholder="e.g. Installed / per sq.ft" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="pBadge">Badge Tag</label>
+            <input type="text" id="pBadge" class="form-control" placeholder="e.g. Best Seller / Popular">
+          </div>
+          <div class="form-group">
+            <label for="pWarranty">Warranty</label>
+            <input type="text" id="pWarranty" class="form-control" placeholder="e.g. 5 Years Warranty">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="pRating">Rating (1 to 5)</label>
+            <input type="number" id="pRating" class="form-control" step="0.1" min="1" max="5" value="5.0">
+          </div>
+          <div class="form-group">
+            <label for="pImage">Image URL *</label>
+            <input type="text" id="pImage" class="form-control" placeholder="/images/ceiling-cloth-hangers.jpg or https://..." required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="pDescription">Short Description</label>
+          <textarea id="pDescription" class="form-control" rows="2" placeholder="Brief summary of product features..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="pSpecs">Key Specifications (one per line)</label>
+          <textarea id="pSpecs" class="form-control" rows="3" placeholder="Material: SS 304 Stainless Steel&#10;Capacity: Up to 35 kg&#10;Same-day fitting available"></textarea>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline btn-sm" id="cancelProductModalBtn">Cancel</button>
+        <button type="submit" class="btn btn-navy btn-sm">Save Product →</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal: Add Review Photo -->
+<div class="modal-overlay" id="adminReviewModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Add Review &amp; Installation Photo</h3>
+      <button class="modal-close-btn" id="closeAdminReviewModalBtn">✕</button>
+    </div>
+    <form id="adminReviewForm">
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="admRevName">Customer Name *</label>
+            <input type="text" id="admRevName" class="form-control" placeholder="e.g. Suresh Reddy" required>
+          </div>
+          <div class="form-group">
+            <label for="admRevCommunity">Community / Apartment *</label>
+            <input type="text" id="admRevCommunity" class="form-control" placeholder="e.g. My Home Bhooja" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="admRevArea">Area *</label>
+            <input type="text" id="admRevArea" class="form-control" placeholder="e.g. Gachibowli" required>
+          </div>
+          <div class="form-group">
+            <label for="admRevService">Product / Service *</label>
+            <select id="admRevService" class="form-control" required>
+              <option value="cloth-hangers">Ceiling Cloth Hangers</option>
+              <option value="invisible-grills">Invisible Safety Grills</option>
+              <option value="pigeon-nets">Anti-Pigeon Nets</option>
+              <option value="mosquito-nets">Mosquito Screens</option>
+              <option value="shoe-racks">Metal Shoe Racks</option>
+              <option value="upvc-windows">UPVC Windows</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="admRevRating">Rating (1 to 5)</label>
+          <select id="admRevRating" class="form-control">
+            <option value="5">★★★★★ (5 Stars)</option>
+            <option value="4">★★★★☆ (4 Stars)</option>
+            <option value="3">★★★☆☆ (3 Stars)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="admRevText">Review Comment *</label>
+          <textarea id="admRevText" class="form-control" rows="3" placeholder="Customer comments about installation and product quality..." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Installation Photo</label>
+          <div class="dropzone" id="adminRevDropzone">
+            <div class="dropzone-icon">📷</div>
+            <div style="font-weight:700;font-size:0.9rem;">Click or drop image file here</div>
+            <input type="file" id="adminRevFile" accept="image/*" style="display:none;">
+          </div>
+          <div class="dropzone-preview" id="adminRevPreview">
+            <img id="adminRevPreviewImg" src="" alt="Selected Preview">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="admRevUrl">Or Image URL</label>
+          <input type="text" id="admRevUrl" class="form-control" placeholder="/images/ceiling-cloth-hangers.jpg or https://...">
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline btn-sm" id="cancelAdminReviewModalBtn">Cancel</button>
+        <button type="submit" class="btn btn-navy btn-sm">Upload &amp; Save →</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-wrap" id="toastContainer"></div>
+
+<script type="module" src="./src/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Installation Gallery &amp; Customer Reviews | MM Enterprises Hyderabad</title>
+  <meta name="description" content="Browse verified installation photos and reviews of SS 304 ceiling cloth hangers, invisible safety grills, pigeon nets, and mosquito screens across Hyderabad communities.">
+  <meta name="keywords" content="MM Enterprises photos, ceiling hanger installation photos Hyderabad, invisible safety grill pictures, pigeon net installation gallery">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://mmenterprises.in/gallery.html">
+  <meta property="og:title" content="Installation Gallery — MM Enterprises Hyderabad">
+  <meta property="og:description" content="Real balcony transformations and installations from top Hyderabad gated communities.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mmenterprises.in/gallery.html">
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+
+<div id="nav-placeholder"></div>
+
+<!-- Header -->
+<header class="gallery-header-section">
+  <div class="container reveal">
+    <span class="product-badge-tag" style="margin-bottom:14px;display:inline-block;">📸 5,000+ Completed Installations</span>
+    <h1>Real Work. Real Homes.</h1>
+    <p>Browse authentic photos and reviews shared by our satisfied customers in Hyderabad's premier gated communities.</p>
+    <div style="margin-top:24px;">
+      <button class="btn btn-gold btn-md" id="openUploadModalBtn">➕ Submit Your Review &amp; Photo</button>
+    </div>
+  </div>
+</header>
+
+<!-- Filter & Gallery -->
+<main class="section" style="padding-top:40px;">
+  <div class="container">
+    <div class="gallery-filter-bar reveal" id="galleryFilters"></div>
+    <div class="gallery-grid stagger" id="galleryGrid"></div>
+  </div>
+</main>
+
+<!-- Upload Review & Photo Modal -->
+<div class="modal-overlay" id="uploadModalOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Share Your Installation Photo &amp; Review</h3>
+      <button class="modal-close-btn" id="closeUploadModalBtn">✕</button>
+    </div>
+    <form id="uploadReviewForm">
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="revCustomerName">Your Name *</label>
+            <input type="text" id="revCustomerName" class="form-control" placeholder="e.g. Ramesh Reddy" required>
+          </div>
+          <div class="form-group">
+            <label for="revCommunity">Apartment / Community *</label>
+            <input type="text" id="revCommunity" class="form-control" placeholder="e.g. My Home Bhooja" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="revArea">Area in Hyderabad *</label>
+            <input type="text" id="revArea" class="form-control" placeholder="e.g. Gachibowli" required>
+          </div>
+          <div class="form-group">
+            <label for="revServiceType">Installed Product *</label>
+            <select id="revServiceType" class="form-control" required>
+              <option value="cloth-hangers">Ceiling Cloth Hangers</option>
+              <option value="invisible-grills">Invisible Safety Grills</option>
+              <option value="pigeon-nets">Anti-Pigeon Nets</option>
+              <option value="mosquito-nets">Mosquito Screens</option>
+              <option value="shoe-racks">Metal Shoe Racks</option>
+              <option value="upvc-windows">UPVC Windows</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="revRating">Rating *</label>
+          <select id="revRating" class="form-control">
+            <option value="5">★★★★★ (5/5 Excellent)</option>
+            <option value="4">★★★★☆ (4/5 Very Good)</option>
+            <option value="3">★★★☆☆ (3/5 Good)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="revComments">Your Review Comments *</label>
+          <textarea id="revComments" class="form-control" rows="3" placeholder="Tell us how the installation went, technician punctuality, and product finish..." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Installation Photo</label>
+          <div class="dropzone" id="reviewDropzone">
+            <div class="dropzone-icon">📷</div>
+            <div style="font-weight:700;font-size:0.9rem;">Click or drop your photo here</div>
+            <div style="font-size:0.8rem;color:var(--text-muted);margin-top:4px;">Supports PNG, JPG, WebP</div>
+            <input type="file" id="reviewPhotoFile" accept="image/*" style="display:none;">
+          </div>
+          <div class="dropzone-preview" id="photoPreview">
+            <img id="photoPreviewImg" src="" alt="Selected Preview">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="revPhotoUrl">Or Paste Image URL (Optional)</label>
+          <input type="url" id="revPhotoUrl" class="form-control" placeholder="https://example.com/photo.jpg">
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline btn-sm" id="cancelUploadBtn">Cancel</button>
+        <button type="submit" class="btn btn-navy btn-sm">Publish Review →</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <div class="lightbox-inner">
+    <button class="lightbox-close" id="lightboxClose">✕</button>
+    <div class="lightbox-img"><img id="lightboxImg" src="" alt=""></div>
+    <div class="lightbox-caption">
+      <div><h4 id="lightboxName" style="font-size:1.1rem;margin-bottom:2px;"></h4><p id="lightboxInfo" style="font-size:0.82rem;color:var(--text-muted);margin-bottom:0;"></p></div>
+      <div id="lightboxStars" style="color:var(--star);font-size:1rem;"></div>
+    </div>
+  </div>
+</div>
+
+<div id="footer-placeholder"></div>
+
+<script type="module" src="./src/gallery.js"></script>
+</body>
+</html>
