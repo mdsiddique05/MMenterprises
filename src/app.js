@@ -1,4 +1,5 @@
 // MM Enterprises — Home Page Application Controller
+import './analytics.js';
 import { SERVICES, INITIAL_REVIEWS, AREAS, COMMUNITIES, FAQ_DATA } from './data.js';
 import { injectComponents, showToast } from './components.js';
 import { initAnimations, initNavbarScroll, initCounters, initParallax } from './animations.js';

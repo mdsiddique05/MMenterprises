@@ -14,5 +14,8 @@
   "description": "",
   "devDependencies": {
     "vite": "^8.3.5"
+  },
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
   }
 }

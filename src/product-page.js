@@ -1,4 +1,5 @@
 // MM Enterprises — Product Detail Page Controller
+import './analytics.js';
 import { SERVICES, INITIAL_REVIEWS, FAQ_DATA, WA_NUM } from './data.js';
 import { injectComponents, showToast } from './components.js';
 import { initAnimations, initNavbarScroll } from './animations.js';

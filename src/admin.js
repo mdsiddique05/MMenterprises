@@ -1,4 +1,5 @@
 // MM Enterprises — Admin Dashboard Controller
+import './analytics.js';
 import { 
   getProducts, addProduct, updateProduct, deleteProduct,
   getReviews, addReview, updateReview, deleteReview,

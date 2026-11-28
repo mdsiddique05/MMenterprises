@@ -1,4 +1,5 @@
 // MM Enterprises — Contact & Booking Page Controller
+import './analytics.js';
 import { AREAS, COMMUNITIES, FAQ_DATA } from './data.js';
 import { injectComponents } from './components.js';
 import { initAnimations, initNavbarScroll } from './animations.js';

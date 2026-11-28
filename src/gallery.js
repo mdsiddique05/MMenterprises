@@ -1,4 +1,5 @@
 // MM Enterprises — Gallery Application Controller
+import './analytics.js';
 import { CATEGORIES, SERVICES } from './data.js';
 import { injectComponents, showToast } from './components.js';
 import { initAnimations, initNavbarScroll } from './animations.js';
